@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "CRM DYI",
+  "version": "0.1.0",
+  "description": "Streak-like CRM pipeline integrated into Gmail",
+  "permissions": ["identity", "storage", "alarms", "sidePanel"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "oauth2": {
+    "client_id": "REPLACE_WITH_GOOGLE_CLIENT_ID",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.labels",
+      "https://www.googleapis.com/auth/gmail.modify",
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "action": {
+    "default_title": "Open CRM Panel"
+  }
+}
