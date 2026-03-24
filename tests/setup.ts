@@ -2,8 +2,8 @@ import '@testing-library/jest-dom'
 // Mock chrome APIs
 global.chrome = {
   runtime: {
-    sendMessage: vi.fn(),
-    onMessage: { addListener: vi.fn() },
+    sendMessage: vi.fn().mockResolvedValue(undefined),
+    onMessage: { addListener: vi.fn(), removeListener: vi.fn() },
     id: 'test-extension-id',
   },
   storage: {
